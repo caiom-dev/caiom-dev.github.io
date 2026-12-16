@@ -8,7 +8,7 @@ Página única em HTML, CSS e JavaScript puros, sem framework e sem build, publi
 
 - Comparação interativa planilha → sistema no topo da página
 - Projetos apresentados com o resultado medido de cada entrega
-- Identidade visual das ferramentas do TECAN: azul-noite, âmbar de atenção, Archivo condensado e JetBrains Mono
+- Tema escuro do MOCAR VCP: preto neutro, cartões com fio fino, um único azul de ação, Geist e Geist Mono
 - Cartão de embarque no topo com o resumo de quem eu sou
 - Contagem de repositórios públicos lida da API do GitHub
 
