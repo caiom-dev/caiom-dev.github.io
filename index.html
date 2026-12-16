@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Caio Milton · Portfólio</title>
-<meta name="description" content="Caio Milton, desenvolvedor full stack júnior focado em automação de processos. Sistemas que tiraram a operação de cargas da planilha, com resultado medido.">
+<meta name="description" content="Caio Milton, desenvolvedor full stack júnior focado em automação de processos. Criador do MOCAR VCP, o sistema que tirou o terminal de cargas da planilha, e de sistemas sob medida para pequenos negócios.">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -291,7 +291,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
     <div>
     <h1>Caio Milton</h1>
     <p class="role">Desenvolvedor full stack júnior, focado em automação de processos.</p>
-    <p class="lede">Trabalho na operação de cargas da Azul em VCP e construí, lá dentro, os sistemas que tiraram processos críticos da planilha. React, Node e Python, sempre partindo de um problema real e terminando num número medido.</p>
+    <p class="lede">Trabalho na operação de cargas da Azul em VCP, onde construí o MOCAR, o sistema que tirou o terminal da planilha e virou o painel central da operação. Fora dela, faço sistemas sob medida para pequenos negócios. React, Node e Python, sempre partindo de um problema real e terminando num número medido.</p>
     <div class="hero-actions">
       <a class="btn primary" href="#projetos">Ver projetos
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5"/></svg></a>
@@ -372,44 +372,41 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
 
   <section id="projetos">
     <h2>O que já está rodando</h2>
-    <p class="intro">Cada um começou com um processo manual que eu via travar o time. O número em destaque é o resultado medido depois da entrega.</p>
+    <p class="intro">Cada um começou com um processo manual que travava alguém. O número em destaque é o resultado medido depois da entrega.</p>
     <div class="rise ledger">
       <article class="proj lead">
+        <div class="res"><span class="num">−43 min</span><p>no tempo para concluir cada voo no sistema</p></div>
+        <div class="body">
+          <h3>MOCAR VCP, o painel central do terminal</h3>
+          <div class="meta"><span class="dot live">Em produção</span><span>Azul · operação de cargas VCP</span></div>
+          <p>Substituiu a planilha de inventário das lâminas e o pré-alerta montado à mão. O planejamento reserva as unidades de cada cargueiro e o terminal vê na hora, no celular. O pré-alerta e a liberação saem prontos do próprio app, e um painel mede quanto tempo cada voo leva. Aprovado pela coordenação, hoje reúne também o backlog de pendências e a escala do turno.</p>
+          <div class="flow"><span>Planilha e pré-alerta à mão</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span>Sistema em tempo real</span></div>
+          <div class="uses">React · Vite · Supabase · Vercel · testes de ponta a ponta em Python</div>
+          <div class="foot"><span class="private"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Ferramenta interna · código privado</span></div>
+        </div>
+      </article>
+      <article class="proj">
         <div class="res"><span class="num">4 dias</span><p>de backlog médio, antes tratado com 30 a 40 dias de atraso</p></div>
         <div class="body">
           <h3>Painel de backlog de pendências</h3>
-          <div class="meta"><span class="dot live">Em uso</span><span>Azul · operação de cargas VCP</span></div>
+          <div class="meta"><span class="dot live">Em uso</span><span>Azul · hoje é uma aba do MOCAR</span></div>
           <p>Recebe a exportação do sistema de carga, trata os dados e mostra as divergências de um jeito que dá para agir. Havia pendências de até cinco meses que voltavam como cobrança formal. O retroativo foi zerado e o acompanhamento passou a ser no mês corrente.</p>
           <div class="flow"><span>Exportação crua</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span>Backlog tratado no dia</span></div>
-          <div class="uses">HTML · JavaScript · tratamento de dados</div>
+          <div class="uses">JavaScript · tratamento de dados</div>
           <div class="foot"><span class="private"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Ferramenta interna · código privado</span></div>
         </div>
       </article>
-
       <article class="proj">
-        <div class="res"><span class="num">−30 min</span><p>por voo para concluir a programação no sistema</p></div>
+        <div class="res"><span class="state">Vendido</span><p>em produção, no lugar de uma assinatura mensal</p></div>
         <div class="body">
-          <h3>Sistema de controle de ULDs</h3>
-          <div class="meta"><span class="dot live">Em uso</span><span>Azul · operação de cargas VCP</span></div>
-          <p>Substitui a planilha de inventário das unidades de carga. Uma tela para o planejamento reservar unidades por voo, outra para a operação cuidar do estoque e montar o pré-alerta, com uso no celular, no pátio. Na conta da operação, são cerca de 39 horas por mês.</p>
-          <div class="flow"><span>Planilha MOCAR</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span>Sistema web responsivo</span></div>
-          <div class="uses">JavaScript · Vercel · mobile first</div>
-          <div class="foot"><span class="private"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Ferramenta interna · código privado</span></div>
+          <h3>Sistema de gestão para uma adega</h3>
+          <div class="meta"><span class="dot live">Em produção</span><span>Freelance · comércio local</span></div>
+          <p>App instalável no celular com caixa por mesa e comanda, abertura e fechamento de turno, estoque com baixa automática, cardápio de delivery com pedidos ao vivo, contas a pagar com leitura do boleto e relatórios de lucro. O dono vê tudo; o atendente entra por PIN e não vê o custo dos produtos.</p>
+          <div class="flow"><span>Assinatura de sistema pronto</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span>Sistema próprio, pago uma vez</span></div>
+          <div class="uses">Next.js · React · Supabase · Tailwind CSS · PWA</div>
+          <div class="foot"><span class="private"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Código entregue ao cliente</span></div>
         </div>
       </article>
-
-      <article class="proj">
-        <div class="res"><span class="num">3 → 1</span><p>leituras por volume no fluxo redesenhado</p></div>
-        <div class="body">
-          <h3>Controle de fretamento de aeronave</h3>
-          <div class="meta"><span class="dot">Piloto</span><span>Azul · cliente de fretamento</span></div>
-          <p>Coleta em campo, planilha integrada a banco de dados e relatório de volume por hora para o planejamento. O ingresso na unidade de carga passou a ser registrado sozinho, sem bipagem extra.</p>
-          <div class="flow"><span>Três bipagens</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span>Uma leitura após o raio-x</span></div>
-          <div class="uses">Google Apps Script · PostgreSQL · Neon</div>
-          <div class="foot"><span class="private"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Ferramenta interna · código privado</span></div>
-        </div>
-      </article>
-
       <article class="proj">
         <div class="res"><span class="state">Entregue</span><p>automação em produção no cliente</p></div>
         <div class="body">
@@ -419,17 +416,15 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
           <div class="uses">n8n · integrações</div>
         </div>
       </article>
-
       <article class="proj">
-        <div class="res"><span class="state">Em andamento</span><p>fase 1 de um projeto com cliente real</p></div>
+        <div class="res"><span class="state">Em andamento</span><p>projeto em fases com cliente real</p></div>
         <div class="body">
           <h3>E-commerce sob medida</h3>
-          <div class="meta"><span class="dot wip">Em desenvolvimento</span><span>Freelance · Hazap Informática</span></div>
+          <div class="meta"><span class="dot wip">Em desenvolvimento</span><span>Freelance · loja de informática</span></div>
           <p>Loja online para uma loja física de informática de alto padrão, voltada a empresas e PCs de alta performance. Escopo dividido em fases, do catálogo ao checkout.</p>
           <div class="uses">Escopo · arquitetura · web</div>
         </div>
       </article>
-
       <article class="proj">
         <div class="res"><span class="state">Produto pessoal</span><p>uso próprio, em evolução</p></div>
         <div class="body">
@@ -447,9 +442,9 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
     <h2>Com o que eu construo</h2>
     <p class="intro">Escolho pela situação. Às vezes é uma aplicação web completa, às vezes é um script em cima da planilha que o time já usa.</p>
     <div class="rise stackgrid">
-      <div><h3>Linguagens</h3><ul><li>JavaScript<small>front e back</small></li><li>Python<small>back-end, scripts</small></li><li>SQL</li><li>HTML e CSS</li></ul></div>
-      <div><h3>Front e back</h3><ul><li>React<small>Vite, Recharts</small></li><li>Node.js<small>Fastify, Hono</small></li><li>Prisma</li><li>Next.js</li></ul></div>
-      <div><h3>Dados e deploy</h3><ul><li>PostgreSQL<small>Neon</small></li><li>Supabase</li><li>Cloudflare Workers<small>D1</small></li><li>Vercel</li></ul></div>
+      <div><h3>Linguagens</h3><ul><li>JavaScript<small>front e back</small></li><li>Python<small>back-end, testes</small></li><li>SQL</li><li>HTML e CSS</li></ul></div>
+      <div><h3>Front e back</h3><ul><li>React<small>Vite, Next.js</small></li><li>Node.js<small>Fastify, Hono</small></li><li>Tailwind CSS</li><li>Prisma</li></ul></div>
+      <div><h3>Dados e deploy</h3><ul><li>PostgreSQL<small>Neon</small></li><li>Supabase<small>login, tempo real</small></li><li>Cloudflare Workers<small>D1</small></li><li>Vercel</li></ul></div>
       <div><h3>Automação</h3><ul><li>n8n</li><li>Google Apps Script</li><li>Excel e VBA</li><li>Git e GitHub</li></ul></div>
     </div>
   </section>
@@ -459,8 +454,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
     <p class="intro">Sem largar a operação: é nela que eu encontro os problemas que valem um sistema.</p>
     <div class="rise path">
       <div class="step"><div class="when now">Agora</div><div><h3>Full Stack Python</h3><div class="where">EBAC · online</div><p>Back-end com Python e front-end, aplicados direto nos projetos que já rodam na operação.</p></div></div>
-      <div class="step"><div class="when now">Em paralelo</div><div><h3>Desenvolvedor freelance</h3><div class="where">Clientes e produto próprio</div><p>Automação em n8n para uma empresa de tecnologia e e-commerce sob medida para a Hazap Informática.</p></div></div>
-      <div class="step"><div class="when">Atual</div><div><h3>Operação e planejamento de carga</h3><div class="where">Azul Linhas Aéreas · terminal de cargas VCP</div><p>Planejamento de carregamento de aeronaves e liderança de equipe. Foi aqui que comecei a automatizar o que travava o dia a dia.</p></div></div>
+      <div class="step"><div class="when now">Em paralelo</div><div><h3>Desenvolvedor freelance</h3><div class="where">Clientes e produto próprio</div><p>Sistema de gestão para uma adega, automação em n8n para uma empresa de tecnologia e um e-commerce sob medida em andamento.</p></div></div>
+      <div class="step"><div class="when">Atual</div><div><h3>Operação e planejamento de carga</h3><div class="where">Azul Linhas Aéreas · terminal de cargas VCP</div><p>Planejamento de carregamento de aeronaves e liderança de equipe. Foi aqui que comecei a automatizar o que travava o dia a dia, e é aqui que o MOCAR roda hoje.</p></div></div>
       <div class="step"><div class="when">Formação</div><div><h3>Análise e Desenvolvimento de Sistemas</h3><div class="where">UNIP · 2020 a 2022</div><p>Base em lógica, banco de dados e engenharia de software.</p></div></div>
     </div>
   </section>
