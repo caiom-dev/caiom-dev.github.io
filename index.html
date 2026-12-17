@@ -3,541 +3,130 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Caio Milton · Portfólio</title>
-<meta name="description" content="Caio Milton, desenvolvedor full stack júnior focado em automação de processos. Criador do MOCAR VCP, o sistema que tirou o terminal de cargas da planilha, e de sistemas sob medida para pequenos negócios.">
+<title>Caio Milton</title>
+<meta name="description" content="Caio Milton, desenvolvedor júnior. Agente de cargas na Azul em VCP, onde construí o MOCAR, o sistema que substituiu a planilha do terminal de cargas.">
+<meta property="og:title" content="Caio Milton">
+<meta property="og:description" content="Desenvolvedor júnior. A maior parte do que eu programei nasceu na operação de cargas da Azul em VCP.">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b62d6'/%3E%3Ctext x='16' y='22.5' font-family='Arial,sans-serif' font-size='17' font-weight='700' fill='white' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <style>
-body{margin:0}
-img{max-width:100%}
-[hidden]{display:none!important}
-
-/* Tema escuro do MOCAR VCP (src/estilo/00-base.css): preto neutro, superfícies com fio fino e brilho no topo,
-   um único azul de ação, verde e âmbar só para estado. Geist para tudo, Geist Mono para códigos e números. */
+/* Cores do tema escuro do MOCAR VCP. */
 :root{
-  --bg:#0a0a0b; --surface:#131315; --sunken:#0e0e10; --hover:#1a1a1d;
-  --ink:#ededef; --ink-2:#b1b1b8; --ink-3:#86868f; --line:rgba(255,255,255,.07);
-  --shell:#0a0a0b; --shell-2:#18181b; --shell-hi:#6f9dff;
-  --accent:#5b8ff9; --accent-ink:#06112a; --accent-soft:#131d33;
-  --acao:#2b62d6; --acao-ink:#ffffff;
-  --ok:#43c48d; --ok-soft:#0f2219; --warn:#eda545; --warn-soft:#241b0e; --crit:#ff7373; --crit-soft:#2b1414;
-  --control:#3f3f46;
-  --cartao:inset 0 0 0 1px rgba(255,255,255,.06), inset 0 1px 0 rgba(255,255,255,.05);
-  --cartao-hover:inset 0 0 0 1px rgba(255,255,255,.12), inset 0 1px 0 rgba(255,255,255,.07), 0 12px 32px -14px rgba(0,0,0,.7);
-  --casca-fio:rgba(255,255,255,.07);
-  --shadow:0 24px 60px -16px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.08);
-  --sheet:#0e0e10; --sheet-head:#131315; --sheet-grid:#222226; --mark:rgba(237,165,69,.14);
-  --f-sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"Geist Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
-  --ease:cubic-bezier(.22,1,.36,1);
-  --r-s:6px; --r-m:10px; --r-l:16px;
-  color-scheme:dark;
+  --bg:#0a0a0b; --ink:#ededef; --ink-2:#b1b1b8; --ink-3:#86868f;
+  --line:rgba(255,255,255,.08); --link:#7ea6fb;
 }
-
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg)}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-sans);font-size:16px;line-height:1.55;
-  -webkit-font-smoothing:antialiased;font-feature-settings:"ss01","cv11";font-variant-numeric:tabular-nums;caret-color:var(--accent);
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-::selection{background:color-mix(in oklab,var(--accent) 30%,transparent);color:inherit}
-html{scrollbar-width:thin;scrollbar-color:var(--ink-3) transparent}
-a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-s)}
-.num,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-.wrap{max-width:1120px;margin:0 auto}
-.skip{position:absolute;left:-999px;top:8px;z-index:90;background:var(--acao);color:var(--acao-ink);padding:8px 12px;border-radius:var(--r-s);font-weight:600;text-decoration:none}
-.skip:focus{left:12px}
-
-/* casca: barra do topo como a do MOCAR, com o fio fino embaixo */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:color-mix(in srgb,var(--shell) 86%,transparent);
-  -webkit-backdrop-filter:saturate(1.2) blur(12px);backdrop-filter:saturate(1.2) blur(12px);box-shadow:0 1px 0 transparent;transition:box-shadow .18s var(--ease);
-  margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
-.top.scrolled{box-shadow:0 1px 0 var(--casca-fio)}
-.top .wrap{display:flex;align-items:center;gap:24px;padding-block:14px}
-.mark{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.01em;text-decoration:none}
-.mark svg{width:28px;height:28px;border-radius:8px}
-.top nav{display:flex;gap:4px;margin-left:auto}
-.top nav a{text-decoration:none;font-size:14px;font-weight:500;color:var(--ink-3);padding:7px 14px;border-radius:999px;transition:color .15s var(--ease),background .15s var(--ease)}
-.top nav a:hover{color:var(--ink);background:var(--hover)}
-.top nav a.on{color:var(--ink);background:var(--shell-2);box-shadow:inset 0 0 0 1px var(--casca-fio),inset 0 1px 0 var(--casca-fio)}
-.clock{font-size:13px;color:var(--ink-3);white-space:nowrap;padding:6px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--casca-fio)}
-.clock b{color:var(--ink);font-weight:600}
-
-/* hero */
-.hero{padding-block:clamp(48px,8vw,104px) 0}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:clamp(32px,5vw,72px);align-items:end}
-h1{margin:0;font-weight:600;letter-spacing:-.045em;line-height:.95;font-size:clamp(3.4rem,9.6vw,6.6rem);font-variant-numeric:proportional-nums;text-wrap:balance}
-.role{margin:22px 0 0;font-weight:600;letter-spacing:-.025em;line-height:1.15;font-size:clamp(1.45rem,3vw,2.05rem);max-width:24ch;color:var(--ink-2);text-wrap:balance}
-.role span{color:var(--accent)}
-.lede{margin:18px 0 0;max-width:56ch;color:var(--ink-2);font-size:clamp(16px,1.4vw,17.5px);text-wrap:pretty}
-.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:30px}
-.btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;
-  color:var(--ink);background:var(--surface);box-shadow:var(--cartao);transition:background .15s var(--ease),box-shadow .2s var(--ease),transform .12s var(--ease)}
-.btn svg{width:17px;height:17px;flex:none}
-.btn:hover{background:var(--hover);box-shadow:var(--cartao-hover)}
-.btn:active{transform:scale(.98)}
-.btn.primary{background:var(--acao);color:var(--acao-ink);box-shadow:none}
-.btn.primary:hover{background:color-mix(in oklab,var(--acao) 88%,#fff)}
-
-/* cartão de embarque no formato do cartão de voo do MOCAR */
-.pass{position:relative;border-radius:var(--r-l);background:var(--surface);box-shadow:var(--cartao);overflow:hidden;transition:box-shadow .2s var(--ease),transform .2s var(--ease)}
-@media (hover:hover){.pass:hover{box-shadow:var(--cartao-hover);transform:translateY(-2px)}}
-.pass-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px 0;font-size:13px;color:var(--ink-3)}
-.pass-head b{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:var(--r-s);font-size:12px;font-weight:500;background:var(--ok-soft);color:var(--ok)}
-.route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:18px 20px 6px}
-.route .code{font-weight:600;font-size:2.6rem;line-height:1;letter-spacing:-.03em;font-variant-numeric:proportional-nums}
-.route small{display:block;font-size:13px;color:var(--ink-3);margin-top:6px}
-.route .to{text-align:right}
-.route .to .code{color:var(--accent)}
-.route .line{position:relative;height:2px;border-radius:2px;background:var(--sunken);box-shadow:inset 0 0 0 1px var(--line);align-self:start;margin-top:19px}
-.route .line svg{position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);color:var(--ink-2);background:var(--surface);padding:2px}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;padding:16px 20px 18px}
-.fields div{min-width:0}
-.fields small{display:block;font-size:12px;font-weight:500;color:var(--ink-3)}
-.fields span{display:block;font-weight:600;font-size:15px;line-height:1.35;margin-top:2px}
-.fields .live{display:inline-flex;align-items:center;gap:8px;color:var(--ok)}
-.fields .live i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:ping 2.6s var(--ease) infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(67,196,141,.45)}70%,100%{box-shadow:0 0 0 8px transparent}}
-.stub{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;background:var(--sunken);box-shadow:inset 0 1px 0 var(--line)}
-.bars{height:30px;flex:1;max-width:180px;opacity:.7;
-  background:repeating-linear-gradient(90deg,var(--ink-2) 0 2px,transparent 2px 4px,var(--ink-2) 4px 5px,transparent 5px 8px,var(--ink-2) 8px 11px,transparent 11px 12px,var(--ink-2) 12px 13px,transparent 13px 17px)}
-.stub span{font-family:var(--f-mono);font-weight:600;font-size:13px;color:var(--ink-2)}
-
-/* comparação planilha x sistema */
-.demo{margin-top:clamp(52px,7vw,88px)}
-.demo-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
-.demo-head p{margin:0;color:var(--ink-2);font-size:14px;max-width:60ch}
-.demo-head p strong{color:var(--ink);font-weight:600}
-.demo-head small{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:var(--r-s);font-size:12px;font-weight:500;background:var(--sunken);color:var(--ink-3)}
-.compare{--rest:34%;position:relative;border-radius:var(--r-l);overflow:hidden;background:var(--sheet);height:400px;
-  touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;box-shadow:var(--cartao)}
-.layer{position:absolute;inset:0;overflow:hidden}
-.after{clip-path:inset(0 0 0 var(--x,38%));background:var(--bg)}
-.tag{position:absolute;bottom:12px;z-index:3;display:inline-flex;align-items:center;height:24px;font-size:12px;font-weight:500;padding:0 10px;border-radius:999px;pointer-events:none}
-.tag.l{left:12px;background:var(--surface);color:var(--ink-3);box-shadow:var(--cartao)}
-.tag.r{right:12px;background:var(--acao);color:var(--acao-ink)}
-.divider{position:absolute;top:0;bottom:0;left:var(--x,38%);width:2px;margin-left:-1px;background:var(--accent);z-index:4;pointer-events:none}
-.knob{position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:999px;background:var(--acao);color:var(--acao-ink);
-  display:grid;place-items:center;box-shadow:var(--shadow)}
-.knob svg{width:20px;height:20px}
-#cmp:focus-visible + .compare{outline:2px solid var(--accent);outline-offset:2px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-.sheet{font-family:var(--f-mono);font-size:12.5px;color:var(--ink-2);width:100%;border-collapse:collapse;table-layout:fixed}
-.sheet th,.sheet td{border:1px solid var(--sheet-grid);padding:0 8px;height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;font-weight:400}
-.sheet thead th{background:var(--sheet-head);color:var(--ink-3);text-align:center;font-size:11.5px;height:26px}
-.sheet td:first-child,.sheet th:first-child{width:34px;background:var(--sheet-head);color:var(--ink-3);text-align:center;font-size:11.5px;padding:0}
-.sheet tr.hd td{font-weight:600;color:var(--ink)}
-.sheet .hl{background:var(--mark)}
-.sheet .err{color:var(--crit)}
-.fx{display:flex;align-items:center;gap:10px;height:34px;border-bottom:1px solid var(--sheet-grid);padding:0 10px 0 112px;font-family:var(--f-mono);font-size:12.5px;color:var(--ink-3);background:var(--sheet)}
-.fx b{font-style:italic;font-weight:500;color:var(--ink-2)}
-
-/* o lado "sistema" imita a casca do MOCAR: trilho escuro à esquerda, item ativo como cartão discreto */
-.sys{position:absolute;inset:0;display:grid;grid-template-columns:var(--rest) minmax(0,1fr)}
-.sys aside{box-shadow:inset -1px 0 0 var(--casca-fio);padding:18px 12px;display:grid;align-content:start;gap:2px;background:var(--shell)}
-.sys aside span{font-size:13.5px;font-weight:500;color:var(--ink-3);padding:8px 12px;border-radius:var(--r-m)}
-.sys aside span.on{background:var(--shell-2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--casca-fio),inset 0 1px 0 var(--casca-fio)}
-.sys main{padding:20px 22px 52px;min-width:0;background:var(--bg)}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
-.kpi{border-radius:var(--r-m);padding:10px 12px;background:var(--surface);box-shadow:var(--cartao)}
-.kpi small{display:block;font-size:12px;font-weight:500;color:var(--ink-3)}
-.kpi b{font-size:22px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.kpi b.ok{color:var(--ok)}
-.items{display:grid;gap:0;border-radius:var(--r-m);overflow:hidden;background:var(--surface);box-shadow:var(--cartao)}
-.item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:9px 12px;font-size:13px;box-shadow:inset 0 -1px 0 var(--line)}
-.item div{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.item .mono{font-size:12px;font-weight:600;color:var(--ink-3);margin-right:8px}
-.chip{display:inline-flex;align-items:center;height:22px;font-size:12px;font-weight:500;padding:0 8px;border-radius:var(--r-s);white-space:nowrap}
-.chip.ok{background:var(--ok-soft);color:var(--ok)}
-.chip.mid{background:var(--warn-soft);color:var(--warn)}
-.pill{font-size:12px;color:var(--ink-3);white-space:nowrap}
-
-/* seções */
-section{padding-block:clamp(88px,12vw,144px) 0;scroll-margin-top:72px}
-h2{margin:0 0 12px;font-weight:600;letter-spacing:-.035em;line-height:1.05;font-size:clamp(2.1rem,4.6vw,3.2rem);font-variant-numeric:proportional-nums;text-wrap:balance}
-.intro{margin:0 0 clamp(32px,4.5vw,48px);color:var(--ink-2);max-width:58ch;font-size:17px;text-wrap:pretty}
-
-/* projetos: cada um é um cartão, como os cartões de voo */
-.ledger{display:grid;gap:16px}
-.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);padding:clamp(22px,3vw,32px);border-radius:var(--r-l);background:var(--surface);box-shadow:var(--cartao);transition:box-shadow .2s var(--ease),transform .2s var(--ease)}
-@media (hover:hover){.proj:hover{box-shadow:var(--cartao-hover);transform:translateY(-2px)}}
-.res{display:grid;align-content:start;gap:8px}
-.res .num{font-family:var(--f-sans);font-size:clamp(2.8rem,5vw,3.6rem);font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--ink);white-space:nowrap}
-.res .state{font-size:clamp(1.5rem,2.4vw,1.85rem);font-weight:600;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
-.res p{margin:0;color:var(--ink-3);font-size:14px;max-width:30ch}
-.body{min-width:0}
-.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--ink-3);margin-top:10px}
-.dot{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:var(--r-s);font-size:12px;font-weight:500;background:var(--sunken);color:var(--ink-2)}
-.dot::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.dot.live{background:var(--ok-soft);color:var(--ok)}
-.dot.wip{background:var(--warn-soft);color:var(--warn)}
-.body h3{margin:0;font-size:clamp(1.25rem,2vw,1.45rem);font-weight:600;letter-spacing:-.02em;line-height:1.2}
-.body p{margin:10px 0 0;color:var(--ink-2);max-width:62ch;text-wrap:pretty}
-.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:16px;font-size:13px}
-.flow span{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:var(--sunken);color:var(--ink-2)}
-.flow svg{width:15px;height:15px;color:var(--ink-3)}
-.flow span:last-child{background:var(--accent-soft);color:var(--accent);font-weight:500}
-.uses{margin-top:16px;font-family:var(--f-mono);font-weight:600;font-size:12.5px;color:var(--ink-3)}
-.foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:14px}
-.private{font-size:13px;color:var(--ink-3);display:inline-flex;align-items:center;gap:7px}
-.private svg{width:13px;height:13px}
-.repo{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 6px;border-radius:999px;font-weight:600;font-size:14px;color:var(--accent);text-decoration:none;transition:background .15s var(--ease)}
-.repo:hover{background:var(--accent-soft)}
-.repo svg{width:15px;height:15px;transition:transform .2s var(--ease)}
-.repo:hover svg{transform:translate(2px,-2px)}
-.proj.lead .res .num{font-size:clamp(3.4rem,7vw,4.8rem)}
-
-/* stack */
-.stackgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.stackgrid div{padding:20px 22px 22px;border-radius:var(--r-l);background:var(--surface);box-shadow:var(--cartao)}
-.stackgrid h3{margin:0 0 14px;font-size:13px;font-weight:500;color:var(--ink-3)}
-.stackgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.stackgrid li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--ink);font-weight:600;font-size:15px;padding-block:8px;box-shadow:inset 0 -1px 0 var(--line)}
-.stackgrid li:last-child{box-shadow:none}
-.stackgrid li small{font-weight:400;font-size:12.5px;color:var(--ink-3);text-align:right}
-
-/* trajetória */
-.path{border-radius:var(--r-l);background:var(--surface);box-shadow:var(--cartao);overflow:hidden}
-.step{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;padding:24px clamp(20px,3vw,28px);box-shadow:inset 0 -1px 0 var(--line)}
-.step:last-child{box-shadow:none}
-.step .when{font-family:var(--f-mono);font-weight:600;font-size:13px;color:var(--ink-3);padding-top:4px}
-.step .when.now{color:var(--accent)}
-.step h3{margin:0;font-size:19px;font-weight:600;letter-spacing:-.015em}
-.step .where{color:var(--ink-3);font-size:15px}
-.step p{margin:8px 0 0;color:var(--ink-2);max-width:62ch}
-
-/* contato */
-.contact{margin-top:clamp(96px,12vw,152px);padding:clamp(28px,5vw,56px);border-radius:var(--r-l);background:var(--surface);box-shadow:var(--cartao);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,56px);align-items:end}
-.contact h2{font-size:clamp(2.4rem,6vw,4.2rem);margin:0}
-.contact h2 span{color:var(--accent)}
-.contact p{margin:16px 0 0;color:var(--ink-2);max-width:44ch;font-size:17px}
-.links{display:grid;border-radius:var(--r-m);overflow:hidden;background:var(--sunken)}
-.links a,.links div{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:0 16px;box-shadow:inset 0 -1px 0 var(--line);text-decoration:none;font-weight:600;font-size:16px;transition:background .15s var(--ease),color .15s var(--ease)}
-.links a:last-child,.links div:last-child{box-shadow:none}
-.links a span,.links div span{font-family:var(--f-mono);font-weight:500;color:var(--ink-3);font-size:12.5px;margin-left:auto}
-.links a svg{width:18px;height:18px;transition:transform .2s var(--ease)}
-.links a:hover{background:var(--hover);color:var(--accent)}
-.links a:hover svg{transform:translate(2px,-2px)}
-.repos[hidden]{display:none}
-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-block:28px 44px;font-size:13px;color:var(--ink-3)}
-
-/* entrada suave: só opacidade e transform, na curva única do MOCAR */
-.rise{opacity:0;transform:translateY(6px);transition:opacity .22s var(--ease),transform .22s var(--ease)}
-.rise.in{opacity:1;transform:none}
-
-@media (max-width:980px){
-  .hero-grid{grid-template-columns:minmax(0,1fr)}
-  .pass{max-width:420px}
-  .stackgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink-2);font:17px/1.65 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto;padding:56px 24px 72px}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(126,166,251,.4)}
+a:hover{text-decoration-color:currentColor}
+a:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:12px;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:6px}
+nav{display:flex;gap:20px;font-size:15px;margin-bottom:64px}
+nav a{color:var(--ink-3);text-decoration:none}
+nav a:hover{color:var(--ink)}
+h1{color:var(--ink);font-size:28px;line-height:1.25;font-weight:600;letter-spacing:-.01em;margin:0 0 20px}
+h2{color:var(--ink-3);font-size:15px;font-weight:500;margin:72px 0 8px}
+h3{color:var(--ink);font-size:19px;line-height:1.35;font-weight:600;margin:0 0 4px}
+p{margin:0 0 16px;text-wrap:pretty}
+strong{color:var(--ink);font-weight:500}
+.proj{padding:32px 0;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0;padding-top:16px}
+.where{font-size:14px;color:var(--ink-3);margin:0 0 14px}
+.made{font-size:15px;color:var(--ink-3);margin:0}
+ul{margin:0 0 16px;padding-left:20px}
+li{margin-bottom:6px}
+footer{margin-top:80px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-3)}
+@media (max-width:520px){
+  body{font-size:16px}
+  .wrap{padding:36px 20px 56px}
+  nav{margin-bottom:44px}
+  h1{font-size:25px}
+  h2{margin-top:56px}
 }
-@media (max-width:860px){
-  .top nav{display:none}
-  .clock{margin-left:auto}
-  .proj{grid-template-columns:minmax(0,1fr);gap:16px}
-  .step{display:flex;flex-direction:column;gap:6px}
-  .step .when{order:-1;padding-top:0}
-  .contact{grid-template-columns:minmax(0,1fr)}
-}
-@media (max-width:560px){
-  .stackgrid{grid-template-columns:minmax(0,1fr)}
-  .proj{padding:20px 16px}
-  .contact{padding:24px 16px}
-  .compare{height:430px;--rest:40%}
-  .sys aside{padding:12px 6px}
-  .sys aside span{font-size:12px;padding:6px 8px}
-  .kpis{grid-template-columns:minmax(0,1fr)!important;gap:6px}
-  .kpi{padding:7px 10px}.kpi b{font-size:18px}
-  .kpi:nth-child(n+2){display:none!important}
-  .item{grid-template-columns:minmax(0,1fr)!important;gap:4px;padding:7px 10px}
-  .item div{white-space:normal}
-  .item .mono{display:block;margin:0}
-  .chip{justify-self:start}
-  .sheet col.c4,.sheet .c4{display:none}
-  .fx{padding-left:10px}
-  .sys main{padding:16px 14px 52px}
-  .item .pill{display:none}
-  .route .code{font-size:2.2rem}
-  .btn{height:46px}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:1ms!important;scroll-behavior:auto!important}.rise{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<a class="skip" href="#inicio">Pular para o conteúdo</a>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="wrap">
+<nav aria-label="Seções">
+  <a href="#projetos">Projetos</a>
+  <a href="#sobre">Sobre</a>
+  <a href="#contato">Contato</a>
+</nav>
 
-<header class="top" id="top">
-  <div class="wrap">
-    <a class="mark" href="#inicio" aria-label="Caio Milton, início">
-      <svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="var(--acao)"/><path d="M15.6 8.6a5.2 5.2 0 1 0 0 8.8" fill="none" stroke="var(--acao-ink)" stroke-width="2.2" stroke-linecap="round"/><circle cx="18.4" cy="13" r="1.6" fill="var(--acao-ink)"/></svg>
-      Caio Milton
-    </a>
-    <nav aria-label="Seções">
-      <a href="#projetos">Projetos</a>
-      <a href="#stack">Stack</a>
-      <a href="#trajetoria">Trajetória</a>
-      <a href="#contato">Contato</a>
-    </nav>
-    <div class="clock mono">Campinas <b id="clock">--:--</b></div>
-  </div>
-</header>
+<main id="conteudo">
+<h1>Caio Milton</h1>
+<p>Sou desenvolvedor e trabalho como agente de cargas no terminal da Azul em VCP. A maior parte do que eu programei nasceu ali: uma planilha que ninguém aguentava mais, um controle feito à mão todo dia, uma pendência que voltava como cobrança.</p>
+<p>Estou procurando minha primeira vaga como desenvolvedor júnior. Uso principalmente React, Node e Python.</p>
 
-<main class="wrap" id="inicio">
-  <div class="hero">
-   <div class="hero-grid">
-    <div>
-    <h1>Caio Milton</h1>
-    <p class="role">Desenvolvedor full stack júnior, focado em automação de processos.</p>
-    <p class="lede">Trabalho na operação de cargas da Azul em VCP, onde construí o MOCAR, o sistema que tirou o terminal da planilha e virou o painel central da operação. Fora dela, faço sistemas sob medida para pequenos negócios. React, Node e Python, sempre partindo de um problema real e terminando num número medido.</p>
-    <div class="hero-actions">
-      <a class="btn primary" href="#projetos">Ver projetos
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5"/></svg></a>
-      <a class="btn" href="https://github.com/caiom-dev" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-        GitHub</a>
-    </div>
-    </div>
+<h2 id="projetos">Projetos</h2>
 
-    <aside class="pass" aria-label="Resumo: da operação de cargas em VCP para o desenvolvimento">
-      <div class="pass-head"><span>Cartão de embarque</span><b>Embarque aberto</b></div>
-      <div class="route">
-        <div class="from"><span class="code">VCP</span><small>Operação de cargas</small></div>
-        <div class="line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z" transform="rotate(90 12 12)"/></svg></div>
-        <div class="to"><span class="code">DEV</span><small>Full stack júnior</small></div>
-      </div>
-      <div class="fields">
-        <div><small>Passageiro</small><span>Caio Milton</span></div>
-        <div><small>Base</small><span>Campinas, SP</span></div>
-        <div><small>Bagagem</small><span>React · Node · Python</span></div>
-        <div><small>Status</small><span class="live"><i></i>Disponível</span></div>
-      </div>
-      <div class="stub"><div class="bars" aria-hidden="true"></div><span>@caiom-dev</span></div>
-    </aside>
-   </div>
+<article class="proj">
+  <h3>MOCAR VCP</h3>
+  <p class="where">Ferramenta interna da Azul · em produção · código privado</p>
+  <p>O MOCAR era uma planilha. Nela a operação controlava as lâminas, que são as unidades de carga dos aviões, e montava à mão o pré-alerta de cada voo. Transformei isso num sistema web: o planejamento reserva as unidades de cada cargueiro e o pessoal do terminal vê na hora, pelo celular.</p>
+  <p>O pré-alerta e a liberação saem prontos do sistema, e um painel mede quanto tempo cada voo leva. O tempo para concluir cada voo no sistema caiu <strong>43 minutos</strong>. A coordenação aprovou o uso, e hoje o MOCAR também reúne o backlog de pendências e a escala do turno.</p>
+  <p class="made">Feito com React, Vite, Supabase e Vercel, com testes de ponta a ponta em Python.</p>
+</article>
 
-    <div class="rise demo">
-      <div class="demo-head">
-        <p><strong>Arraste para comparar.</strong> À esquerda, a planilha de pendências como ela chegava. À direita, o mesmo backlog depois do painel que eu construí.</p>
-        <small>Dados ilustrativos</small>
-      </div>
-      <label class="sr" for="cmp">Comparar planilha e sistema</label>
-      <input class="sr" id="cmp" type="range" min="0" max="100" value="50">
-      <div class="compare" id="compare" aria-hidden="true">
-        <div class="layer before">
-          <div class="fx"><span class="mono">fx</span><b>=SE(D4="";"verificar";D4)</b></div>
-          <table class="sheet">
-            <colgroup><col style="width:40px"><col style="width:32%"><col style="width:34%"><col style="width:14%"><col class="c4"></colgroup>
-            <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th class="c4">D</th></tr></thead>
-            <tbody>
-              <tr class="hd"><td>1</td><td>AWB</td><td>Pendência</td><td>Abertura</td><td class="c4">Situação</td></tr>
-              <tr><td>2</td><td>577-0193 4402</td><td>Divergência de peso</td><td>14/05</td><td class="c4 err">verificar</td></tr>
-              <tr><td>3</td><td class="hl">577-0211 8735</td><td class="hl">Volume sem leitura</td><td class="hl">02/06</td><td class="c4 hl"></td></tr>
-              <tr><td>4</td><td>577-02??</td><td>Avaria (ver email)</td><td>jun</td><td class="c4 err">verificar</td></tr>
-              <tr><td>5</td><td>577-0240 1186</td><td>Divergência de peso</td><td>21/06</td><td class="c4">cobrar</td></tr>
-              <tr><td>6</td><td>577-0258 0057</td><td>Documento faltante</td><td>08/07</td><td class="c4 err">#N/D</td></tr>
-              <tr><td>7</td><td class="hl">577-0262 3391</td><td class="hl">Volume sem leitura</td><td class="hl">19/07</td><td class="c4 hl">?</td></tr>
-              <tr><td>8</td><td>577-0271 6648</td><td>Divergência de peso</td><td>03/08</td><td class="c4"></td></tr>
-              <tr><td>9</td><td></td><td></td><td></td><td class="c4"></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="layer after">
-          <div class="sys">
-            <aside><span class="on">Backlog</span><span>Tratadas</span><span>Por tipo</span><span>Exportar</span></aside>
-            <main>
-              <div class="kpis">
-                <div class="kpi"><small>Backlog médio</small><b class="ok">4 dias</b></div>
-                <div class="kpi"><small>Retroativo</small><b>0</b></div>
-                <div class="kpi"><small>Tratativa</small><b>diária</b></div>
-              </div>
-              <div class="items">
-                <div class="item"><div><span class="mono">577-0388 2210</span>Divergência de peso</div><span class="chip ok">1 dia</span><span class="pill">Tratada hoje</span></div>
-                <div class="item"><div><span class="mono">577-0391 7004</span>Volume sem leitura</div><span class="chip ok">2 dias</span><span class="pill">Em análise</span></div>
-                <div class="item"><div><span class="mono">577-0394 5521</span>Documento faltante</div><span class="chip mid">4 dias</span><span class="pill">Aguardando cliente</span></div>
-                <div class="item"><div><span class="mono">577-0396 1873</span>Avaria</div><span class="chip ok">1 dia</span><span class="pill">Tratada hoje</span></div>
-                <div class="item"><div><span class="mono">577-0399 0642</span>Divergência de peso</div><span class="chip ok">0 dia</span><span class="pill">Nova</span></div>
-              </div>
-            </main>
-          </div>
-        </div>
-        <span class="tag l">Antes · planilha</span>
-        <span class="tag r">Depois · sistema</span>
-        <div class="divider"><span class="knob"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6 3 10l4 4M13 6l4 4-4 4"/></svg></span></div>
-      </div>
-    </div>
-  </div>
+<article class="proj">
+  <h3>Painel de backlog de pendências</h3>
+  <p class="where">Ferramenta interna da Azul · hoje é uma aba do MOCAR</p>
+  <p>O sistema de carga exporta as pendências numa planilha crua, e elas iam se acumulando. Tinha divergência de até cinco meses voltando como cobrança formal. Fiz um painel que lê essa exportação, trata os dados e mostra o que precisa de ação.</p>
+  <p>O atraso, que chegava a 30 ou 40 dias, caiu para uma média de <strong>4 dias</strong>, e o retroativo foi zerado.</p>
+  <p class="made">Feito com JavaScript.</p>
+</article>
 
-  <section id="projetos">
-    <h2>O que já está rodando</h2>
-    <p class="intro">Cada um começou com um processo manual que travava alguém. O número em destaque é o resultado medido depois da entrega.</p>
-    <div class="rise ledger">
-      <article class="proj lead">
-        <div class="res"><span class="num">−43 min</span><p>no tempo para concluir cada voo no sistema</p></div>
-        <div class="body">
-          <h3>MOCAR VCP, o painel central do terminal</h3>
-          <div class="meta"><span class="dot live">Em produção</span><span>Azul · operação de cargas VCP</span></div>
-          <p>Substituiu a planilha de inventário das lâminas e o pré-alerta montado à mão. O planejamento reserva as unidades de cada cargueiro e o terminal vê na hora, no celular. O pré-alerta e a liberação saem prontos do próprio app, e um painel mede quanto tempo cada voo leva. Aprovado pela coordenação, hoje reúne também o backlog de pendências e a escala do turno.</p>
-          <div class="flow"><span>Planilha e pré-alerta à mão</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span>Sistema em tempo real</span></div>
-          <div class="uses">React · Vite · Supabase · Vercel · testes de ponta a ponta em Python</div>
-          <div class="foot"><span class="private"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Ferramenta interna · código privado</span></div>
-        </div>
-      </article>
-      <article class="proj">
-        <div class="res"><span class="num">4 dias</span><p>de backlog médio, antes tratado com 30 a 40 dias de atraso</p></div>
-        <div class="body">
-          <h3>Painel de backlog de pendências</h3>
-          <div class="meta"><span class="dot live">Em uso</span><span>Azul · hoje é uma aba do MOCAR</span></div>
-          <p>Recebe a exportação do sistema de carga, trata os dados e mostra as divergências de um jeito que dá para agir. Havia pendências de até cinco meses que voltavam como cobrança formal. O retroativo foi zerado e o acompanhamento passou a ser no mês corrente.</p>
-          <div class="flow"><span>Exportação crua</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span>Backlog tratado no dia</span></div>
-          <div class="uses">JavaScript · tratamento de dados</div>
-          <div class="foot"><span class="private"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Ferramenta interna · código privado</span></div>
-        </div>
-      </article>
-      <article class="proj">
-        <div class="res"><span class="num">3 → 1</span><p>leituras por volume no fluxo redesenhado</p></div>
-        <div class="body">
-          <h3>Controle de fretamento de aeronave</h3>
-          <div class="meta"><span class="dot">Usado na operação</span><span>Azul · cliente de fretamento</span></div>
-          <p>Coleta em campo, planilha integrada a banco de dados e relatório de volume por hora para o planejamento. O ingresso na unidade de carga passou a ser registrado sozinho, sem bipagem extra. Foi a ferramenta da operação no começo dos fretamentos, até o time de TI da Azul lançar um app próprio.</p>
-          <div class="flow"><span>Três bipagens</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span>Uma leitura após o raio-x</span></div>
-          <div class="uses">Google Apps Script · PostgreSQL · Neon</div>
-          <div class="foot"><span class="private"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Ferramenta interna · código privado</span></div>
-        </div>
-      </article>
-      <article class="proj">
-        <div class="res"><span class="state">Vendido</span><p>em produção, no lugar de uma assinatura mensal</p></div>
-        <div class="body">
-          <h3>Sistema de gestão para uma adega</h3>
-          <div class="meta"><span class="dot live">Em produção</span><span>Freelance · comércio local</span></div>
-          <p>App instalável no celular com caixa por mesa e comanda, abertura e fechamento de turno, estoque com baixa automática, cardápio de delivery com pedidos ao vivo, contas a pagar com leitura do boleto e relatórios de lucro. O dono vê tudo; o atendente entra por PIN e não vê o custo dos produtos.</p>
-          <div class="flow"><span>Assinatura de sistema pronto</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span>Sistema próprio, pago uma vez</span></div>
-          <div class="uses">Next.js · React · Supabase · Tailwind CSS · PWA</div>
-          <div class="foot"><span class="private"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Código entregue ao cliente</span></div>
-        </div>
-      </article>
-      <article class="proj">
-        <div class="res"><span class="state">Entregue</span><p>automação em produção no cliente</p></div>
-        <div class="body">
-          <h3>Métrica de atendimento de leads</h3>
-          <div class="meta"><span class="dot live">Entregue</span><span>Freelance · empresa de tecnologia</span></div>
-          <p>Automação que registra quanto tempo cada lead espera até o primeiro contato, entregando ao comercial um número que antes ninguém acompanhava.</p>
-          <div class="uses">n8n · integrações</div>
-        </div>
-      </article>
-      <article class="proj">
-        <div class="res"><span class="state">Produto pessoal</span><p>uso próprio, em evolução</p></div>
-        <div class="body">
-          <h3>Mabills, controle de gastos</h3>
-          <div class="meta"><span class="dot wip">Em evolução</span><span>Produto pessoal</span></div>
-          <p>App instalável no iPhone com orçamento por categoria, ritmo de gasto e categorização automática do extrato. Front em React, API em Hono rodando em Cloudflare Workers com banco D1, e integração com Open Finance para importar transações.</p>
-          <div class="uses">React · Hono · Cloudflare Workers · D1 · Open Finance</div>
-          <div class="foot"><a class="repo" href="https://github.com/caiom-dev/mabills" target="_blank" rel="noopener">Ver código no GitHub <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg></a></div>
-        </div>
-      </article>
-    </div>
-  </section>
+<article class="proj">
+  <h3>Controle de fretamento de aeronave</h3>
+  <p class="where">Ferramenta interna da Azul · usada no começo dos fretamentos</p>
+  <p>No fluxo antigo, cada volume do fretamento era bipado três vezes. Montei a coleta em campo com uma planilha ligada a um banco de dados e um relatório de volume por hora para o planejamento. O fluxo passou a ter <strong>uma leitura só</strong>, depois do raio-x.</p>
+  <p>A operação usou esse controle até o time de TI da Azul lançar um app próprio.</p>
+  <p class="made">Feito com Google Apps Script e PostgreSQL no Neon.</p>
+</article>
 
-  <section id="stack">
-    <h2>Com o que eu construo</h2>
-    <p class="intro">Escolho pela situação. Às vezes é uma aplicação web completa, às vezes é um script em cima da planilha que o time já usa.</p>
-    <div class="rise stackgrid">
-      <div><h3>Linguagens</h3><ul><li>JavaScript<small>front e back</small></li><li>Python<small>back-end, testes</small></li><li>SQL</li><li>HTML e CSS</li></ul></div>
-      <div><h3>Front e back</h3><ul><li>React<small>Vite, Next.js</small></li><li>Node.js<small>Fastify, Hono</small></li><li>Tailwind CSS</li><li>Prisma</li></ul></div>
-      <div><h3>Dados e deploy</h3><ul><li>PostgreSQL<small>Neon</small></li><li>Supabase<small>login, tempo real</small></li><li>Cloudflare Workers<small>D1</small></li><li>Vercel</li></ul></div>
-      <div><h3>Automação</h3><ul><li>n8n</li><li>Google Apps Script</li><li>Excel e VBA</li><li>Git e GitHub</li></ul></div>
-    </div>
-  </section>
+<article class="proj">
+  <h3>Sistema de gestão para uma adega</h3>
+  <p class="where">Freelance · vendido e em produção</p>
+  <p>A adega de um amigo pagava mensalidade por um sistema pronto. Fiz um sistema próprio, pago uma vez só, que ele usa no celular: caixa por mesa e comanda, abertura e fechamento de turno, estoque com baixa automática, delivery com pedidos ao vivo, contas a pagar lendo o boleto e relatório de lucro.</p>
+  <p>O dono vê tudo. O atendente entra com um PIN e não vê o custo dos produtos.</p>
+  <p class="made">Feito com Next.js, React, Supabase e Tailwind, instalável como app.</p>
+</article>
 
-  <section id="trajetoria">
-    <h2>Da operação para o código</h2>
-    <p class="intro">Sem largar a operação: é nela que eu encontro os problemas que valem um sistema.</p>
-    <div class="rise path">
-      <div class="step"><div class="when now">Agora</div><div><h3>Full Stack Python</h3><div class="where">EBAC · online</div><p>Back-end com Python e front-end, aplicados direto nos projetos que já rodam na operação.</p></div></div>
-      <div class="step"><div class="when now">Em paralelo</div><div><h3>Desenvolvedor freelance</h3><div class="where">Clientes e produto próprio</div><p>Sistema de gestão para uma adega e automação em n8n para uma empresa de tecnologia.</p></div></div>
-      <div class="step"><div class="when">Atual</div><div><h3>Operação e planejamento de carga</h3><div class="where">Azul Linhas Aéreas · terminal de cargas VCP</div><p>Planejamento de carregamento de aeronaves e liderança de equipe. Foi aqui que comecei a automatizar o que travava o dia a dia, e é aqui que o MOCAR roda hoje.</p></div></div>
-      <div class="step"><div class="when">Formação</div><div><h3>Análise e Desenvolvimento de Sistemas</h3><div class="where">UNIP · 2020 a 2022</div><p>Base em lógica, banco de dados e engenharia de software.</p></div></div>
-    </div>
-  </section>
+<article class="proj">
+  <h3>Métrica de atendimento de leads</h3>
+  <p class="where">Freelance · entregue</p>
+  <p>Para uma empresa de tecnologia, fiz uma automação que mede quanto tempo cada lead espera até o primeiro contato. O comercial passou a ter um número que antes ninguém acompanhava.</p>
+  <p class="made">Feito com n8n.</p>
+</article>
 
-  <div class="contact" id="contato">
-    <div>
-      <h2>Vamos conversar?</h2>
-      <p>Procuro minha primeira vaga como desenvolvedor júnior. Se a sua empresa tem um processo vivendo numa planilha, eu quero ouvir sobre ele.</p>
-    </div>
-    <div class="links">
-      <a href="https://github.com/caiom-dev" target="_blank" rel="noopener">GitHub <span>@caiom-dev <span class="repos" id="repos" hidden></span></span>
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg></a>
-      <a href="https://www.linkedin.com/in/caio-milton" target="_blank" rel="noopener">LinkedIn <span>/in/caio-milton</span>
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg></a>
-    </div>
-  </div>
+<article class="proj">
+  <h3>Mabills</h3>
+  <p class="where">Projeto pessoal · <a href="https://github.com/caiom-dev/mabills">código no GitHub</a></p>
+  <p>Meu controle de gastos. Fica instalado no meu iPhone, com orçamento por categoria, ritmo de gasto e categorização automática do extrato. As transações chegam pelo Open Finance.</p>
+  <p class="made">Feito com React, Hono, Cloudflare Workers e D1.</p>
+</article>
 
-  <footer><span>© 2026 Caio Milton · Campinas, SP</span><span>HTML, CSS e JavaScript, sem framework.</span></footer>
+<h2 id="sobre">Sobre</h2>
+<p>Na Azul, trabalho com planejamento de carregamento de aeronaves e lidero uma equipe no terminal de cargas. Foi ali que comecei a automatizar o que travava o dia a dia, e é ali que o MOCAR roda hoje. Gosto de partir de um problema de verdade e terminar com um número que mostre se resolveu.</p>
+<ul>
+  <li>Full Stack Python, EBAC, cursando</li>
+  <li>Análise e Desenvolvimento de Sistemas, UNIP, 2020 a 2022</li>
+</ul>
+<p>Além do que aparece nos projetos, também uso Node.js com Fastify, Prisma, SQL, n8n e Excel com VBA.</p>
+
+<h2 id="contato">Contato</h2>
+<p>O jeito mais rápido de falar comigo é pelo <a href="https://www.linkedin.com/in/caio-milton">LinkedIn</a>. Meu código público está no <a href="https://github.com/caiom-dev">GitHub</a>.</p>
 </main>
 
-<script>
-(function(){
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var cmp = document.getElementById('compare'), range = document.getElementById('cmp');
-  function set(v){ v=Math.max(4,Math.min(96,v)); cmp.style.setProperty('--x', v+'%'); range.value=Math.round(v); }
-  function rest(){ var v=parseFloat(getComputedStyle(cmp).getPropertyValue('--rest')); return isNaN(v)?40:v; }
-  set(rest());
-  var dragging=false;
-  function fromEvent(e){ var r=cmp.getBoundingClientRect(); return (e.clientX-r.left)/r.width*100; }
-  cmp.addEventListener('pointerdown',function(e){ dragging=true; cmp.setPointerCapture(e.pointerId); set(fromEvent(e)); stopIntro(); });
-  cmp.addEventListener('pointermove',function(e){ if(dragging) set(fromEvent(e)); });
-  ['pointerup','pointercancel'].forEach(function(t){ cmp.addEventListener(t,function(){ dragging=false; }); });
-  range.addEventListener('input',function(){ stopIntro(); set(+range.value); });
-
-  // one authored moment: the divider sweeps once to show it moves
-  var raf=null, stopped=false;
-  function stopIntro(){ stopped=true; if(raf) cancelAnimationFrame(raf); }
-  function sweep(){
-    if(reduce) return;
-    var keys=[[0,rest()],[900,rest()+30],[1900,rest()-14],[2700,rest()]], t0=null;
-    var ease=function(t){ return 1-Math.pow(2,-10*t); };
-    function frame(ts){
-      if(stopped) return;
-      if(t0===null) t0=ts; var t=ts-t0;
-      for(var i=1;i<keys.length;i++){ if(t<=keys[i][0]){ var a=keys[i-1], b=keys[i]; var p=ease((t-a[0])/(b[0]-a[0])); set(a[1]+(b[1]-a[1])*p); raf=requestAnimationFrame(frame); return; } }
-      set(rest());
-    }
-    raf=requestAnimationFrame(frame);
-  }
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); setTimeout(sweep,500); } },{threshold:.5});
-    io.observe(cmp);
-  } else setTimeout(sweep,800);
-
-  // header rule on scroll + active nav
-  var top=document.getElementById('top');
-  addEventListener('scroll',function(){ top.classList.toggle('scrolled', scrollY>8); },{passive:true});
-  var links=[].slice.call(document.querySelectorAll('.top nav a'));
-  if('IntersectionObserver' in window){
-    var so=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ links.forEach(function(l){ l.classList.toggle('on', l.getAttribute('href')==='#'+e.target.id); }); } }); },{rootMargin:'-45% 0px -50% 0px'});
-    ['projetos','stack','trajetoria','contato'].forEach(function(id){ var el=document.getElementById(id); if(el) so.observe(el); });
-  }
-
-  // entrada suave das seções
-  var rs=[].slice.call(document.querySelectorAll('.rise'));
-  if(reduce||!('IntersectionObserver' in window)){ rs.forEach(function(el){ el.classList.add('in'); }); }
-  else { var ro=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); ro.unobserve(e.target); } }); },{rootMargin:'0px 0px -8% 0px'}); rs.forEach(function(el){ ro.observe(el); }); }
-
-  // VCP local time
-  var clock=document.getElementById('clock');
-  function tick(){ try{ clock.textContent=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'}).format(new Date()); }catch(e){} }
-  tick(); setInterval(tick,20000);
-
-  // public repo count when hosted (GitHub Pages); silently skipped where blocked
-  try{
-    fetch('https://api.github.com/users/caiom-dev').then(function(r){ return r.ok?r.json():null; }).then(function(d){
-      if(d && typeof d.public_repos==='number'){ var el=document.getElementById('repos'); el.textContent='· '+d.public_repos+' repositórios'; el.hidden=false; }
-    }).catch(function(){});
-  }catch(e){}
-})();
-</script>
+<footer>Campinas, SP · atualizado em dezembro de 2026</footer>
+</div>
 </body>
 </html>
